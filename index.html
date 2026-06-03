@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BrewNest Cafe — Fresh Coffee, Delivered Fast</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@1,400;1,600&display=swap" rel="stylesheet" />
+<style>
+/* ===== CSS VARIABLES ===== */
+:root {
+  --bg: #FAFAF7;
+  --bg2: #F2EDE6;
+  --surface: #FFFFFF;
+  --surface2: #F8F4EF;
+  --text: #1A1208;
+  --text2: #6B5B45;
+  --text3: #A89880;
+  --red: #C8392B;
+  --red2: #E84B3A;
+  --blue: #1A4A8A;
+  --blue2: #2563EB;
+  --gold: #D4A843;
+  --gold2: #F0C060;
+  --border: rgba(0,0,0,0.08);
+  --shadow: 0 4px 24px rgba(0,0,0,0.08);
+  --shadow-lg: 0 12px 48px rgba(0,0,0,0.14);
+  --radius: 16px;
+  --radius-lg: 24px;
+  --nav-h: 72px;
+  --trans: all 0.35s cubic-bezier(0.4,0,0.2,1);
+}
+[data-theme="dark"] {
+  --bg: #0E0B07;
+  --bg2: #1A1510;
+  --surface: #1E1812;
+  --surface2: #26200E;
+  --text: #F5EDD8;
+  --text2: #B8A88A;
+  --text3: #7A6A55;
+  --border: rgba(255,255,255,0.08);
+  --shadow: 0 4px 24px rgba(0,0,0,0.4);
+  --shadow-lg: 0 12px 48px rgba(0,0,0,0.6);
+}
+
+/* ===== RESET ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);transition:background .4s,color .4s;overflow-x:hidden;line-height:1.6}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;border:none;background:none;font-family:inherit}
+ul{list-style:none}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  height: var(--nav-h);
+  display: flex; align-items: center;
+  padding: 0 5%;
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  background: rgba(250,250,247,0.85);
+  border-bottom: 1px solid var(--border);
+  transition: var(--trans);
+}
+[data-theme="dark"] .navbar {
+  background: rgba(14,11,7,0.88);
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 10px; margin-right: auto;
+}
+.nav-logo-icon {
+  width: 38px; height: 38px;
+  background: linear-gradient(135deg, var(--red), var(--gold));
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+}
+.nav-logo-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem; font-weight: 700;
+  color: var(--text);
+}
+.nav-logo-text span { color: var(--red); }
+.nav-links {
+  display: flex; align-items: center; gap: 8px;
+}
+.nav-links a {
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 0.9rem; font-weight: 500;
+  color: var(--text2);
+  transition: var(--trans);
+  position: relative;
+}
+.nav-links a:hover, .nav-links a.active {
+  color: var(--red);
+  background: rgba(200,57,43,0.08);
+}
+.nav-actions { display: flex; align-items: center; gap: 12px; margin-left: 16px; }
+.btn-cart {
+  position: relative;
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem;
+  transition: var(--trans);
+}
+.btn-cart:hover { background: var(--red); color: #fff; transform: scale(1.05); }
+.cart-count {
+  position: absolute; top: -6px; right: -6px;
+  background: var(--red); color: #fff;
+  font-size: 0.7rem; font-weight: 700;
+  min-width: 20px; height: 20px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  padding: 0 5px;
+  display: none;
+}
+.cart-count.show { display: flex; animation: pop .3s ease; }
+@keyframes pop { 0%{transform:scale(0)}60%{transform:scale(1.3)}100%{transform:scale(1)} }
+
+.btn-theme {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+  transition: var(--trans);
+}
+.btn-theme:hover { background: var(--blue); color: #fff; transform: scale(1.05); }
+.btn-nav-order {
+  padding: 10px 20px;
+  background: linear-gradient(135deg, var(--red), #E84B3A);
+  color: #fff;
+  border-radius: 10px;
+  font-size: 0.9rem; font-weight: 600;
+  transition: var(--trans);
+  box-shadow: 0 4px 16px rgba(200,57,43,0.3);
+}
+.btn-nav-order:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(200,57,43,0.45); }
+
+.hamburger {
+  display: none; flex-direction: column; gap: 5px;
+  width: 40px; height: 40px; align-items: center; justify-content: center;
+  border-radius: 10px; background: var(--surface2);
+}
+.hamburger span {
+  display: block; width: 22px; height: 2px;
+  background: var(--text); border-radius: 2px;
+  transition: var(--trans);
+}
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  padding: 0 5%;
+  padding-top: var(--nav-h);
+  position: relative;
+  overflow: hidden;
+  background: var(--bg);
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 80% 70% at 65% 40%, rgba(212,168,67,0.1) 0%, transparent 60%),
+              radial-gradient(ellipse 60% 50% at 30% 80%, rgba(200,57,43,0.07) 0%, transparent 50%);
+  pointer-events: none;
+}
+.hero-content {
+  max-width: 560px;
+  z-index: 1;
+}
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 7px 16px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  font-size: 0.82rem; font-weight: 600;
+  color: var(--gold);
+  letter-spacing: 0.06em; text-transform: uppercase;
+  margin-bottom: 28px;
+  animation: fadeUp .6s ease both;
+}
+.hero-tag::before { content:'☕'; font-size: 1rem; }
+.hero-h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  font-weight: 900;
+  line-height: 1.05;
+  color: var(--text);
+  margin-bottom: 20px;
+  animation: fadeUp .6s .1s ease both;
+}
+.hero-h1 em {
+  font-style: italic;
+  color: var(--red);
+}
+.hero-sub {
+  font-size: 1.1rem;
+  color: var(--text2);
+  max-width: 440px;
+  margin-bottom: 40px;
+  animation: fadeUp .6s .2s ease both;
+  line-height: 1.7;
+}
+.hero-btns {
+  display: flex; flex-wrap: wrap; gap: 14px;
+  animation: fadeUp .6s .3s ease both;
+}
+.btn-primary {
+  padding: 15px 32px;
+  background: linear-gradient(135deg, var(--red) 0%, #E84B3A 100%);
+  color: #fff;
+  border-radius: 12px;
+  font-size: 1rem; font-weight: 600;
+  transition: var(--trans);
+  box-shadow: 0 6px 24px rgba(200,57,43,0.35);
+  display: flex; align-items: center; gap: 8px;
+}
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 36px rgba(200,57,43,0.5); }
+.btn-secondary {
+  padding: 15px 32px;
+  background: var(--surface2);
+  border: 1.5px solid var(--border);
+  color: var(--text);
+  border-radius: 12px;
+  font-size: 1rem; font-weight: 600;
+  transition: var(--trans);
+  display: flex; align-items: center; gap: 8px;
+}
+.btn-secondary:hover { background: var(--surface); border-color: var(--gold); transform: translateY(-3px); }
+.hero-stats {
+  display: flex; gap: 32px;
+  margin-top: 52px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border);
+  animation: fadeUp .6s .4s ease both;
+}
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem; font-weight: 900;
+  color: var(--text);
+}
+.stat-num span { color: var(--red); }
+.stat-label { font-size: 0.82rem; color: var(--text3); font-weight: 500; }
+
+.hero-visual {
+  position: absolute; right: 5%; top: 50%; transform: translateY(-50%);
+  width: min(500px, 44vw);
+  z-index: 1;
+  animation: floatIn .8s .2s ease both;
+}
+.hero-coffee-main {
+  width: 100%; aspect-ratio: 1;
+  background: radial-gradient(circle at 40% 40%, rgba(212,168,67,0.3) 0%, rgba(200,57,43,0.1) 50%, transparent 70%),
+              var(--surface2);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: clamp(6rem, 14vw, 12rem);
+  box-shadow: 0 32px 80px rgba(0,0,0,0.12), inset 0 0 60px rgba(212,168,67,0.1);
+  position: relative;
+  animation: float 4s ease-in-out infinite;
+}
+@keyframes float { 0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)} }
+.floating-item {
+  position: absolute;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 10px 16px;
+  display: flex; align-items: center; gap: 8px;
+  box-shadow: var(--shadow);
+  font-size: 0.82rem; font-weight: 600;
+  white-space: nowrap;
+  animation: float2 3s ease-in-out infinite;
+}
+.floating-item.fi1 { top: 10%; left: -5%; animation-delay: 0s; }
+.floating-item.fi2 { bottom: 18%; right: -8%; animation-delay: 1.5s; }
+@keyframes float2 { 0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)} }
+
+/* ===== SECTION COMMON ===== */
+.section { padding: 100px 5%; }
+.section-alt { background: var(--bg2); }
+.sec-label {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 14px;
+  background: rgba(200,57,43,0.1);
+  border-radius: 100px;
+  font-size: 0.78rem; font-weight: 700;
+  color: var(--red);
+  letter-spacing: 0.08em; text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.sec-h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 900;
+  color: var(--text);
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+.sec-h2 em { font-style: italic; color: var(--red); }
+.sec-desc {
+  font-size: 1.05rem;
+  color: var(--text2);
+  max-width: 520px;
+  line-height: 1.7;
+}
+.sec-head { margin-bottom: 52px; }
+
+/* ===== MENU ===== */
+.menu-tabs {
+  display: flex; flex-wrap: wrap; gap: 10px;
+  margin-bottom: 40px;
+}
+.tab-btn {
+  padding: 10px 22px;
+  border-radius: 100px;
+  background: var(--surface2);
+  border: 1.5px solid var(--border);
+  color: var(--text2);
+  font-size: 0.9rem; font-weight: 600;
+  transition: var(--trans);
+}
+.tab-btn:hover { border-color: var(--red); color: var(--red); }
+.tab-btn.active {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(200,57,43,0.3);
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+}
+.menu-card {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  transition: var(--trans);
+  position: relative;
+}
+.menu-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(200,57,43,0.2);
+}
+.menu-card-img {
+  height: 180px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 5rem;
+  background: linear-gradient(135deg, var(--surface2), var(--bg2));
+  position: relative;
+  overflow: hidden;
+  transition: var(--trans);
+}
+.menu-card:hover .menu-card-img { font-size: 5.5rem; }
+.menu-card-badge {
+  position: absolute; top: 14px; left: 14px;
+  padding: 4px 10px;
+  background: var(--gold);
+  color: #fff;
+  border-radius: 100px;
+  font-size: 0.72rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.06em;
+}
+.menu-card-body { padding: 18px 20px 20px; }
+.menu-card-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem; font-weight: 700;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+.menu-card-desc { font-size: 0.85rem; color: var(--text3); margin-bottom: 14px; line-height: 1.5; }
+.menu-card-row { display: flex; align-items: center; justify-content: space-between; }
+.menu-card-price {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem; font-weight: 900;
+  color: var(--text);
+}
+.menu-card-price span { font-size: 0.85rem; font-weight: 400; color: var(--text3); }
+.menu-card-rating { display: flex; align-items: center; gap: 5px; font-size: 0.85rem; color: var(--gold); font-weight: 600; }
+.btn-add {
+  width: 100%;
+  margin-top: 14px;
+  padding: 12px;
+  background: linear-gradient(135deg, var(--red), #E84B3A);
+  color: #fff;
+  border-radius: 10px;
+  font-size: 0.92rem; font-weight: 600;
+  transition: var(--trans);
+  box-shadow: 0 4px 14px rgba(200,57,43,0.25);
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.btn-add:hover { transform: scale(1.02); box-shadow: 0 8px 24px rgba(200,57,43,0.45); }
+.btn-add.added { background: linear-gradient(135deg, #16a34a, #22c55e); }
+
+/* ===== CART SIDEBAR ===== */
+.cart-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(4px);
+  z-index: 2000;
+  opacity: 0; pointer-events: none;
+  transition: opacity .35s ease;
+}
+.cart-overlay.open { opacity: 1; pointer-events: all; }
+.cart-sidebar {
+  position: fixed; top: 0; right: 0; bottom: 0;
+  width: min(420px, 95vw);
+  background: var(--surface);
+  box-shadow: -8px 0 48px rgba(0,0,0,0.18);
+  z-index: 2001;
+  transform: translateX(100%);
+  transition: transform .4s cubic-bezier(0.4,0,0.2,1);
+  display: flex; flex-direction: column;
+  border-left: 1px solid var(--border);
+}
+.cart-sidebar.open { transform: translateX(0); }
+.cart-header {
+  padding: 24px; display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+}
+.cart-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; }
+.cart-close {
+  width: 40px; height: 40px;
+  border-radius: 10px; background: var(--surface2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; transition: var(--trans);
+}
+.cart-close:hover { background: var(--red); color: #fff; }
+.cart-items { flex: 1; overflow-y: auto; padding: 16px 24px; }
+.cart-empty {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  height: 100%; text-align: center; gap: 16px; color: var(--text3);
+}
+.cart-empty-icon { font-size: 4rem; }
+.cart-item {
+  display: flex; gap: 14px; align-items: flex-start;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+  animation: slideIn .3s ease;
+}
+@keyframes slideIn { from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:none} }
+.cart-item-icon { width: 52px; height: 52px; border-radius: 12px; background: var(--surface2); display: flex; align-items: center; justify-content: center; font-size: 1.8rem; flex-shrink: 0; }
+.cart-item-info { flex: 1; }
+.cart-item-name { font-weight: 600; font-size: 0.95rem; margin-bottom: 4px; }
+.cart-item-price { font-size: 0.88rem; color: var(--red); font-weight: 600; }
+.cart-item-qty {
+  display: flex; align-items: center; gap: 10px; margin-top: 8px;
+}
+.qty-btn {
+  width: 28px; height: 28px;
+  border-radius: 8px; background: var(--surface2);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; font-weight: 600;
+  transition: var(--trans);
+}
+.qty-btn:hover { background: var(--red); color: #fff; border-color: var(--red); }
+.qty-num { font-weight: 700; min-width: 20px; text-align: center; }
+.cart-remove { color: var(--text3); font-size: 1.1rem; transition: var(--trans); padding: 4px; border-radius: 6px; }
+.cart-remove:hover { color: var(--red); background: rgba(200,57,43,0.1); }
+.cart-footer {
+  padding: 24px;
+  border-top: 1px solid var(--border);
+}
+.cart-subtotal { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.cart-total-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.cart-total-label { font-size: 1.05rem; font-weight: 600; }
+.cart-total-val { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 900; color: var(--red); }
+.btn-checkout {
+  width: 100%; padding: 16px;
+  background: linear-gradient(135deg, var(--red), #E84B3A);
+  color: #fff;
+  border-radius: 12px;
+  font-size: 1rem; font-weight: 700;
+  transition: var(--trans);
+  box-shadow: 0 6px 24px rgba(200,57,43,0.35);
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+}
+.btn-checkout:hover { transform: translateY(-2px); box-shadow: 0 12px 36px rgba(200,57,43,0.5); }
+
+/* ===== REVIEWS ===== */
+.reviews-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px;
+}
+.review-card {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  transition: var(--trans);
+  position: relative;
+}
+.review-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+.review-stars { color: var(--gold); font-size: 1.1rem; margin-bottom: 14px; letter-spacing: 2px; }
+.review-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.08rem;
+  line-height: 1.7;
+  color: var(--text);
+  margin-bottom: 20px;
+}
+.review-author { display: flex; align-items: center; gap: 12px; }
+.review-avatar {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--red), var(--gold));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; font-weight: 700; color: #fff;
+}
+.review-name { font-weight: 600; font-size: 0.95rem; }
+.review-date { font-size: 0.78rem; color: var(--text3); }
+.review-quote {
+  position: absolute; top: 20px; right: 24px;
+  font-size: 3rem; color: var(--red); opacity: 0.1;
+  font-family: Georgia, serif; line-height: 1;
+}
+
+/* ===== ABOUT ===== */
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+.about-visual { position: relative; }
+.about-main-img {
+  aspect-ratio: 4/5;
+  background: linear-gradient(135deg, var(--bg2), var(--surface2));
+  border-radius: var(--radius-lg);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 8rem;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  position: relative;
+}
+.about-main-img::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at 40% 40%, rgba(212,168,67,0.2) 0%, transparent 60%);
+}
+.about-badge {
+  position: absolute; bottom: -20px; right: -20px;
+  background: var(--red);
+  color: #fff;
+  border-radius: 50%;
+  width: 120px; height: 120px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  box-shadow: 0 8px 32px rgba(200,57,43,0.4);
+  text-align: center;
+}
+.about-badge-num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; }
+.about-badge-txt { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+.about-features { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; }
+.about-feat {
+  background: var(--surface2);
+  border-radius: 12px; padding: 16px;
+  border: 1px solid var(--border);
+  display: flex; align-items: flex-start; gap: 12px;
+  transition: var(--trans);
+}
+.about-feat:hover { border-color: var(--gold); transform: translateY(-2px); }
+.about-feat-icon { font-size: 1.5rem; }
+.about-feat-title { font-weight: 600; font-size: 0.9rem; margin-bottom: 4px; }
+.about-feat-desc { font-size: 0.8rem; color: var(--text3); }
+
+/* ===== LOCATION ===== */
+.location-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 40px; align-items: start; }
+.location-info { display: flex; flex-direction: column; gap: 24px; }
+.location-item {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 22px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  display: flex; gap: 16px; align-items: flex-start;
+  transition: var(--trans);
+}
+.location-item:hover { border-color: var(--gold); transform: translateX(4px); }
+.loc-icon {
+  width: 46px; height: 46px; border-radius: 12px;
+  background: linear-gradient(135deg, var(--red), var(--gold));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; flex-shrink: 0;
+}
+.loc-label { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text3); margin-bottom: 6px; }
+.loc-val { font-weight: 600; font-size: 0.95rem; line-height: 1.5; }
+.map-embed {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border);
+  height: 380px;
+  background: var(--surface2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 3rem; flex-direction: column; gap: 12px;
+  color: var(--text3);
+}
+.map-embed p { font-size: 0.9rem; font-weight: 500; }
+
+/* ===== CONTACT ===== */
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.contact-card {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+.contact-item {
+  display: flex; gap: 16px; align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+  transition: var(--trans);
+}
+.contact-item:last-child { border-bottom: none; }
+.contact-item:hover { color: var(--red); }
+.cont-icon {
+  width: 44px; height: 44px; border-radius: 12px;
+  background: var(--surface2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; flex-shrink: 0;
+  transition: var(--trans);
+}
+.contact-item:hover .cont-icon { background: var(--red); color: #fff; }
+.cont-label { font-size: 0.78rem; color: var(--text3); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+.cont-val { font-weight: 600; font-size: 0.95rem; }
+.social-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.social-btn {
+  padding: 10px 20px;
+  background: var(--surface2);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  font-size: 0.88rem; font-weight: 600;
+  transition: var(--trans);
+  display: flex; align-items: center; gap: 8px;
+}
+.social-btn:hover { background: var(--red); color: #fff; border-color: var(--red); transform: translateY(-2px); }
+.whatsapp-btn {
+  display: flex; align-items: center; gap: 10px;
+  padding: 14px 24px;
+  background: linear-gradient(135deg, #25D366, #128C7E);
+  color: #fff;
+  border-radius: 12px;
+  font-size: 0.95rem; font-weight: 600;
+  transition: var(--trans);
+  box-shadow: 0 4px 18px rgba(37,211,102,0.3);
+  margin-top: 20px;
+}
+.whatsapp-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(37,211,102,0.5); }
+
+/* ===== ADMIN PANEL ===== */
+.admin-section { padding: 80px 5%; background: var(--bg2); }
+.admin-panel {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+.admin-header {
+  padding: 24px 32px;
+  background: linear-gradient(135deg, #1A1208, #2D2010);
+  color: #F5EDD8;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.admin-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+.admin-badge { padding: 4px 12px; background: rgba(212,168,67,0.2); border: 1px solid rgba(212,168,67,0.3); border-radius: 100px; font-size: 0.78rem; font-weight: 600; color: var(--gold2); }
+.admin-body { padding: 32px; }
+.admin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 32px; }
+.admin-products { margin-top: 0; }
+.form-group { margin-bottom: 18px; }
+.form-label { display: block; font-size: 0.83rem; font-weight: 700; color: var(--text2); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; }
+.form-input, .form-select, .form-textarea {
+  width: 100%; padding: 12px 16px;
+  background: var(--surface2);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  font-family: inherit; font-size: 0.95rem;
+  color: var(--text);
+  transition: var(--trans);
+  outline: none;
+}
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(200,57,43,0.12);
+}
+.form-textarea { resize: vertical; min-height: 90px; }
+.form-select { cursor: pointer; }
+.admin-btn-row { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn-admin-save {
+  padding: 12px 24px;
+  background: linear-gradient(135deg, var(--red), #E84B3A);
+  color: #fff; border-radius: 10px;
+  font-size: 0.92rem; font-weight: 700;
+  transition: var(--trans); box-shadow: 0 4px 14px rgba(200,57,43,0.3);
+  display: flex; align-items: center; gap: 8px;
+}
+.btn-admin-save:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(200,57,43,0.45); }
+.btn-admin-clear {
+  padding: 12px 24px;
+  background: var(--surface2); border: 1.5px solid var(--border);
+  color: var(--text2); border-radius: 10px;
+  font-size: 0.92rem; font-weight: 600; transition: var(--trans);
+}
+.btn-admin-clear:hover { border-color: var(--text3); transform: translateY(-2px); }
+.admin-table { width: 100%; border-collapse: collapse; }
+.admin-table th {
+  text-align: left; padding: 12px 16px;
+  font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--text3);
+  border-bottom: 2px solid var(--border);
+}
+.admin-table td { padding: 14px 16px; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+.admin-table tr:hover td { background: var(--surface2); }
+.admin-table-emoji { font-size: 1.5rem; }
+.tbl-edit, .tbl-del {
+  padding: 6px 14px; border-radius: 8px;
+  font-size: 0.8rem; font-weight: 600; transition: var(--trans);
+}
+.tbl-edit { background: rgba(37,99,235,0.1); color: var(--blue2); margin-right: 6px; }
+.tbl-edit:hover { background: var(--blue2); color: #fff; }
+.tbl-del { background: rgba(200,57,43,0.1); color: var(--red); }
+.tbl-del:hover { background: var(--red); color: #fff; }
+.admin-sec-title { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; margin-bottom: 20px; display: flex; align-items: center; gap: 8px; }
+
+/* ===== FOOTER ===== */
+.footer {
+  background: #0E0B07;
+  color: #F5EDD8;
+  padding: 70px 5% 30px;
+}
+.footer-grid {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 48px;
+  margin-bottom: 52px;
+}
+.footer-brand-desc { font-size: 0.92rem; color: #8A7A68; margin: 16px 0 24px; line-height: 1.7; }
+.footer-socials { display: flex; gap: 10px; }
+.footer-social {
+  width: 40px; height: 40px; border-radius: 10px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; transition: var(--trans);
+}
+.footer-social:hover { background: var(--red); border-color: var(--red); transform: translateY(-3px); }
+.footer-col-title { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; margin-bottom: 20px; color: #F5EDD8; }
+.footer-links { display: flex; flex-direction: column; gap: 10px; }
+.footer-links a { font-size: 0.9rem; color: #8A7A68; transition: var(--trans); }
+.footer-links a:hover { color: var(--gold2); padding-left: 4px; }
+.footer-newsletter p { font-size: 0.88rem; color: #8A7A68; margin-bottom: 14px; line-height: 1.6; }
+.newsletter-form { display: flex; flex-direction: column; gap: 10px; }
+.newsletter-input {
+  padding: 12px 16px;
+  background: rgba(255,255,255,0.06);
+  border: 1.5px solid rgba(255,255,255,0.1);
+  border-radius: 10px;
+  color: #F5EDD8; font-family: inherit; font-size: 0.9rem;
+  outline: none; transition: var(--trans);
+}
+.newsletter-input:focus { border-color: var(--gold); }
+.newsletter-input::placeholder { color: #6A5A48; }
+.newsletter-btn {
+  padding: 12px 20px;
+  background: linear-gradient(135deg, var(--red), #E84B3A);
+  color: #fff; border-radius: 10px;
+  font-size: 0.9rem; font-weight: 600;
+  transition: var(--trans);
+}
+.newsletter-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(200,57,43,0.4); }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding-top: 24px;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 14px;
+}
+.footer-copy { font-size: 0.85rem; color: #6A5A48; }
+.footer-copy span { color: var(--gold2); }
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeUp { from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none} }
+@keyframes floatIn { from{opacity:0;transform:translateY(-20px) scale(.95)}to{opacity:1;transform:none} }
+
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+
+/* ===== TOAST ===== */
+.toast-container { position: fixed; bottom: 32px; right: 32px; z-index: 9999; display: flex; flex-direction: column; gap: 10px; }
+.toast {
+  padding: 14px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+  display: flex; align-items: center; gap: 10px;
+  font-size: 0.92rem; font-weight: 600;
+  min-width: 240px;
+  animation: toastIn .35s ease, toastOut .35s ease 2.5s both;
+}
+@keyframes toastIn { from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none} }
+@keyframes toastOut { from{opacity:1}to{opacity:0;transform:translateX(40px)} }
+
+/* ===== MOBILE NAV MENU ===== */
+.mobile-menu {
+  position: fixed; top: var(--nav-h); left: 0; right: 0;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 20px;
+  display: flex; flex-direction: column; gap: 8px;
+  z-index: 999;
+  transform: translateY(-20px); opacity: 0; pointer-events: none;
+  transition: var(--trans);
+  box-shadow: var(--shadow-lg);
+}
+.mobile-menu.open { transform: none; opacity: 1; pointer-events: all; }
+.mobile-menu a {
+  padding: 12px 16px; border-radius: 10px;
+  font-weight: 600; color: var(--text2);
+  transition: var(--trans);
+}
+.mobile-menu a:hover { background: var(--surface2); color: var(--red); }
+
+/* ===== CHECKOUT MODAL ===== */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(6px);
+  z-index: 3000;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none;
+  transition: opacity .3s ease;
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+.modal-box {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  padding: 40px;
+  width: min(480px, 90vw);
+  box-shadow: 0 24px 80px rgba(0,0,0,0.3);
+  text-align: center;
+  border: 1px solid var(--border);
+  animation: modalIn .35s ease;
+}
+@keyframes modalIn { from{transform:scale(.9);opacity:0}to{transform:none;opacity:1} }
+.modal-icon { font-size: 4rem; margin-bottom: 16px; }
+.modal-title { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 900; margin-bottom: 10px; }
+.modal-msg { color: var(--text2); margin-bottom: 28px; line-height: 1.7; }
+.modal-close-btn {
+  padding: 14px 32px;
+  background: linear-gradient(135deg, var(--red), #E84B3A);
+  color: #fff; border-radius: 12px;
+  font-size: 1rem; font-weight: 700;
+  transition: var(--trans);
+  box-shadow: 0 4px 18px rgba(200,57,43,0.35);
+}
+.modal-close-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(200,57,43,0.5); }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .nav-links, .btn-nav-order { display: none; }
+  .hamburger { display: flex; }
+  .hero-visual { display: none; }
+  .hero-content { max-width: 100%; }
+  .about-grid, .contact-grid, .location-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .admin-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .section { padding: 70px 4%; }
+  .hero { padding: 100px 4% 70px; }
+  .hero-stats { flex-wrap: wrap; gap: 20px; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-logo" onclick="scrollToSection('home')">
+    <div class="nav-logo-icon">☕</div>
+    <div class="nav-logo-text">Brew<span>Nest</span></div>
+  </div>
+  <div class="nav-links">
+    <a href="#home" class="active" onclick="setActive(this)">Home</a>
+    <a href="#menu" onclick="setActive(this)">Menu</a>
+    <a href="#about" onclick="setActive(this)">About</a>
+    <a href="#reviews" onclick="setActive(this)">Reviews</a>
+    <a href="#contact" onclick="setActive(this)">Contact</a>
+    <a href="#admin" onclick="setActive(this)">Admin</a>
+  </div>
+  <div class="nav-actions">
+    <button class="btn-theme" id="themeBtn" onclick="toggleTheme()" title="Toggle theme">🌙</button>
+    <button class="btn-cart" onclick="toggleCart()" title="Cart">
+      🛒<span class="cart-count" id="cartCount">0</span>
+    </button>
+    <a href="#menu" class="btn-nav-order">Order Now</a>
+    <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home" onclick="closeMobileMenu()">🏠 Home</a>
+  <a href="#menu" onclick="closeMobileMenu()">☕ Menu</a>
+  <a href="#about" onclick="closeMobileMenu()">📖 About</a>
+  <a href="#reviews" onclick="closeMobileMenu()">⭐ Reviews</a>
+  <a href="#contact" onclick="closeMobileMenu()">📞 Contact</a>
+  <a href="#admin" onclick="closeMobileMenu()">⚙️ Admin</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Premium Cafe Experience</div>
+    <h1 class="hero-h1">Fresh Coffee,<br><em>Delivered Fast</em></h1>
+    <p class="hero-sub">Handcrafted coffees, artisan pastries, and a warm ambience — all in one place. Order now and experience the BrewNest difference.</p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn-primary">☕ Order Now</a>
+      <a href="#menu" class="btn-secondary">📋 View Menu</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">50<span>+</span></div>
+        <div class="stat-label">Menu Items</div>
+      </div>
+      <div>
+        <div class="stat-num">10<span>K+</span></div>
+        <div class="stat-label">Happy Customers</div>
+      </div>
+      <div>
+        <div class="stat-num">4.9<span>★</span></div>
+        <div class="stat-label">Avg Rating</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-coffee-main">
+      ☕
+      <div class="floating-item fi1">🌟 Best Seller</div>
+      <div class="floating-item fi2">⚡ Ready in 5 min</div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="section" id="menu">
+  <div class="sec-head reveal">
+    <div class="sec-label">Our Menu</div>
+    <h2 class="sec-h2">Crafted with <em>Passion</em></h2>
+    <p class="sec-desc">Every cup and bite is made with premium ingredients and a whole lot of love.</p>
+  </div>
+  <div class="menu-tabs reveal">
+    <button class="tab-btn active" onclick="filterMenu('all', this)">All Items</button>
+    <button class="tab-btn" onclick="filterMenu('coffee', this)">☕ Coffee</button>
+    <button class="tab-btn" onclick="filterMenu('cold', this)">🧊 Cold Coffee</button>
+    <button class="tab-btn" onclick="filterMenu('cappuccino', this)">🫧 Cappuccino</button>
+    <button class="tab-btn" onclick="filterMenu('espresso', this)">⚡ Espresso</button>
+    <button class="tab-btn" onclick="filterMenu('dessert', this)">🍰 Desserts</button>
+    <button class="tab-btn" onclick="filterMenu('snack', this)">🥐 Snacks</button>
+  </div>
+  <div class="menu-grid" id="menuGrid"></div>
+</section>
+
+<!-- REVIEWS -->
+<section class="section section-alt" id="reviews">
+  <div class="sec-head reveal">
+    <div class="sec-label">Reviews</div>
+    <h2 class="sec-h2">What Our Guests <em>Say</em></h2>
+    <p class="sec-desc">Real stories from real coffee lovers who chose BrewNest.</p>
+  </div>
+  <div class="reviews-grid reveal">
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">The cappuccino here is hands-down the best I've had in the city. The crema is perfect and the flavor is so rich and smooth.</p>
+      <div class="review-author">
+        <div class="review-avatar">A</div>
+        <div><div class="review-name">Arjun Sharma</div><div class="review-date">March 2025</div></div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Absolutely love the cozy atmosphere and the cold brew is divine. I come here every single weekend without fail — it's my happy place!</p>
+      <div class="review-author">
+        <div class="review-avatar" style="background:linear-gradient(135deg,#2563eb,#7c3aed)">P</div>
+        <div><div class="review-name">Priya Mehta</div><div class="review-date">February 2025</div></div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★☆</div>
+      <p class="review-text">The hazelnut latte and croissant combo is pure perfection. Service is always warm and friendly. Highly recommend to anyone!</p>
+      <div class="review-author">
+        <div class="review-avatar" style="background:linear-gradient(135deg,#d97706,#f59e0b)">R</div>
+        <div><div class="review-name">Rahul Verma</div><div class="review-date">January 2025</div></div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">BrewNest feels like a second home. The baristas know my order by heart and the pastries are freshly baked every morning. Pure bliss.</p>
+      <div class="review-author">
+        <div class="review-avatar" style="background:linear-gradient(135deg,#059669,#10b981)">S</div>
+        <div><div class="review-name">Sneha Gupta</div><div class="review-date">April 2025</div></div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Best espresso in town, no contest. The dark roast hits just right and the tiramisu is absolutely incredible. Will keep coming back!</p>
+      <div class="review-author">
+        <div class="review-avatar" style="background:linear-gradient(135deg,#dc2626,#f97316)">V</div>
+        <div><div class="review-name">Vikram Nair</div><div class="review-date">May 2025</div></div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">The ambience is just perfect for work meetings or a casual hangout. WiFi is great, coffee is amazing. My go-to spot forever.</p>
+      <div class="review-author">
+        <div class="review-avatar" style="background:linear-gradient(135deg,#7c3aed,#a855f7)">N</div>
+        <div><div class="review-name">Neha Joshi</div><div class="review-date">June 2025</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="about-grid">
+    <div class="about-visual reveal">
+      <div class="about-main-img">☕</div>
+      <div class="about-badge">
+        <div class="about-badge-num">8+</div>
+        <div class="about-badge-txt">Years of<br>Excellence</div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="sec-label">Our Story</div>
+      <h2 class="sec-h2">Brewed with <em>Love</em> Since 2016</h2>
+      <p class="sec-desc" style="margin-bottom:28px">BrewNest started as a small corner cafe with a big dream — to serve the finest coffee in the most welcoming space. Today, we serve thousands of coffee lovers every month, maintaining the same passion and quality that started it all.</p>
+      <p style="color:var(--text2);font-size:0.95rem;line-height:1.8;margin-bottom:32px">We source our beans directly from single-origin farms in Coorg, Chikmagalur, and Ooty — ensuring every sip carries the story of the land it came from.</p>
+      <div class="about-features">
+        <div class="about-feat">
+          <div class="about-feat-icon">🌱</div>
+          <div><div class="about-feat-title">Single Origin</div><div class="about-feat-desc">Direct from Indian farms</div></div>
+        </div>
+        <div class="about-feat">
+          <div class="about-feat-icon">👨‍🍳</div>
+          <div><div class="about-feat-title">Expert Baristas</div><div class="about-feat-desc">Certified coffee artisans</div></div>
+        </div>
+        <div class="about-feat">
+          <div class="about-feat-icon">🫘</div>
+          <div><div class="about-feat-title">Fresh Roasted</div><div class="about-feat-desc">Roasted every 48 hours</div></div>
+        </div>
+        <div class="about-feat">
+          <div class="about-feat-icon">♻️</div>
+          <div><div class="about-feat-title">Eco Friendly</div><div class="about-feat-desc">Zero plastic packaging</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="section section-alt" id="location">
+  <div class="sec-head reveal">
+    <div class="sec-label">Find Us</div>
+    <h2 class="sec-h2">Visit Our <em>Cafe</em></h2>
+    <p class="sec-desc">We're conveniently located in the heart of the city. Come say hello!</p>
+  </div>
+  <div class="location-grid reveal">
+    <div class="location-info">
+      <div class="location-item">
+        <div class="loc-icon">📍</div>
+        <div><div class="loc-label">Address</div><div class="loc-val">42 Coffee Lane, Koramangala<br>Bangalore, Karnataka 560034</div></div>
+      </div>
+      <div class="location-item">
+        <div class="loc-icon">🕐</div>
+        <div><div class="loc-label">Opening Hours</div><div class="loc-val">Mon–Fri: 8:00 AM – 11:00 PM<br>Sat–Sun: 7:30 AM – 11:30 PM</div></div>
+      </div>
+      <div class="location-item">
+        <div class="loc-icon">📞</div>
+        <div><div class="loc-label">Phone</div><div class="loc-val">+91 98765 43210</div></div>
+      </div>
+      <div class="location-item">
+        <div class="loc-icon">🚗</div>
+        <div><div class="loc-label">Parking</div><div class="loc-val">Free parking available<br>for up to 2 hours</div></div>
+      </div>
+    </div>
+    <div class="map-embed">
+      <span>🗺️</span>
+      <p>42 Coffee Lane, Koramangala, Bangalore</p>
+      <small style="font-size:0.78rem;color:var(--text3)">📍 Embedded map would appear here</small>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+  <div class="sec-head reveal">
+    <div class="sec-label">Contact Us</div>
+    <h2 class="sec-h2">Get In <em>Touch</em></h2>
+    <p class="sec-desc">Have a question, feedback, or want to book a private event? We'd love to hear from you.</p>
+  </div>
+  <div class="contact-grid reveal">
+    <div class="contact-card">
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.2rem;margin-bottom:20px">Contact Details</h3>
+      <div class="contact-item">
+        <div class="cont-icon">📞</div>
+        <div><div class="cont-label">Phone</div><div class="cont-val">+91 98765 43210</div></div>
+      </div>
+      <div class="contact-item">
+        <div class="cont-icon">✉️</div>
+        <div><div class="cont-label">Email</div><div class="cont-val">hello@brewnest.in</div></div>
+      </div>
+      <div class="contact-item">
+        <div class="cont-icon">📍</div>
+        <div><div class="cont-label">Address</div><div class="cont-val">42 Coffee Lane, Koramangala</div></div>
+      </div>
+      <a href="https://wa.me/919876543210" class="whatsapp-btn" target="_blank">
+        💬 Chat on WhatsApp
+      </a>
+    </div>
+    <div class="contact-card">
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.2rem;margin-bottom:20px">Follow Us</h3>
+      <p style="color:var(--text2);font-size:0.9rem;margin-bottom:18px;line-height:1.7">Stay connected with us for the latest offers, events, and behind-the-scenes coffee magic.</p>
+      <div class="social-links">
+        <a href="#" class="social-btn">📸 Instagram</a>
+        <a href="#" class="social-btn">👍 Facebook</a>
+        <a href="#" class="social-btn">🐦 Twitter</a>
+        <a href="#" class="social-btn">▶️ YouTube</a>
+      </div>
+      <div style="margin-top:28px;padding:20px;background:var(--surface2);border-radius:12px;border:1px solid var(--border)">
+        <p style="font-weight:700;margin-bottom:8px;font-size:0.9rem">🕐 We're Open Today</p>
+        <p style="font-size:0.88rem;color:var(--text2)">8:00 AM – 11:00 PM</p>
+        <div style="margin-top:10px;display:flex;align-items:center;gap:8px">
+          <div style="width:8px;height:8px;background:#22c55e;border-radius:50%;animation:pulse 1.5s ease infinite"></div>
+          <span style="font-size:0.85rem;color:#22c55e;font-weight:600">Currently Open</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<style>@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(1.3)}}</style>
+
+<!-- ADMIN PANEL -->
+<section class="admin-section" id="admin">
+  <div class="sec-head reveal">
+    <div class="sec-label">Admin Area</div>
+    <h2 class="sec-h2">Product <em>Management</em></h2>
+    <p class="sec-desc">Add, edit, or remove menu items. All changes saved to localStorage.</p>
+  </div>
+  <div class="admin-panel reveal">
+    <div class="admin-header">
+      <div class="admin-title">⚙️ BrewNest Admin Panel</div>
+      <div class="admin-badge">🔒 Admin Access</div>
+    </div>
+    <div class="admin-body">
+      <div class="admin-grid">
+        <div>
+          <div class="admin-sec-title">➕ Add / Edit Product</div>
+          <input type="hidden" id="editId" />
+          <div class="form-group">
+            <label class="form-label">Product Emoji / Icon</label>
+            <input class="form-input" id="adminEmoji" placeholder="e.g. ☕ or 🍰" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Product Name</label>
+            <input class="form-input" id="adminName" placeholder="e.g. Hazelnut Latte" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Category</label>
+            <select class="form-select" id="adminCat">
+              <option value="coffee">Coffee</option>
+              <option value="cold">Cold Coffee</option>
+              <option value="cappuccino">Cappuccino</option>
+              <option value="espresso">Espresso</option>
+              <option value="dessert">Dessert</option>
+              <option value="snack">Snack</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Price (₹)</label>
+            <input class="form-input" id="adminPrice" type="number" placeholder="e.g. 299" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Description</label>
+            <textarea class="form-textarea" id="adminDesc" placeholder="Short description of the item..."></textarea>
+          </div>
+          <div class="admin-btn-row">
+            <button class="btn-admin-save" onclick="saveProduct()">💾 Save Product</button>
+            <button class="btn-admin-clear" onclick="clearAdminForm()">✕ Clear</button>
+          </div>
+        </div>
+        <div>
+          <div class="admin-sec-title">📋 Current Products</div>
+          <div style="overflow-x:auto">
+            <table class="admin-table" id="adminTable">
+              <thead>
+                <tr>
+                  <th>Icon</th>
+                  <th>Name</th>
+                  <th>Category</th>
+                  <th>Price</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <div class="nav-logo" style="color:#F5EDD8">
+        <div class="nav-logo-icon">☕</div>
+        <div style="font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700">Brew<span style="color:#C8392B">Nest</span></div>
+      </div>
+      <p class="footer-brand-desc">Your neighborhood cafe for premium, handcrafted coffee and fresh artisan pastries. Visit us or order online.</p>
+      <div class="footer-socials">
+        <a href="#" class="footer-social">📸</a>
+        <a href="#" class="footer-social">👍</a>
+        <a href="#" class="footer-social">🐦</a>
+        <a href="#" class="footer-social">▶️</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Quick Links</div>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#about">About Us</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Menu</div>
+      <div class="footer-links">
+        <a href="#menu">Hot Coffee</a>
+        <a href="#menu">Cold Coffee</a>
+        <a href="#menu">Cappuccino</a>
+        <a href="#menu">Espresso</a>
+        <a href="#menu">Desserts</a>
+        <a href="#menu">Snacks</a>
+      </div>
+    </div>
+    <div class="footer-newsletter">
+      <div class="footer-col-title">Newsletter</div>
+      <p>Subscribe for exclusive offers, new arrivals, and weekly brew tips.</p>
+      <div class="newsletter-form">
+        <input class="newsletter-input" type="email" placeholder="Your email address" id="nlEmail" />
+        <button class="newsletter-btn" onclick="subscribeNewsletter()">✉️ Subscribe</button>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 <span>BrewNest Cafe</span>. All rights reserved. Made with ☕ &amp; ❤️</div>
+    <div style="display:flex;gap:16px;font-size:0.82rem;color:#6A5A48">
+      <a href="#" style="color:#6A5A48;transition:color .2s" onmouseover="this.style.color='#D4A843'" onmouseout="this.style.color='#6A5A48'">Privacy Policy</a>
+      <a href="#" style="color:#6A5A48;transition:color .2s" onmouseover="this.style.color='#D4A843'" onmouseout="this.style.color='#6A5A48'">Terms of Service</a>
+    </div>
+  </div>
+</footer>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <div class="cart-title">🛒 Your Order</div>
+    <button class="cart-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-subtotal"><span style="color:var(--text2);font-size:0.9rem">Subtotal</span><span id="cartSubtotal">₹0</span></div>
+    <div class="cart-subtotal"><span style="color:var(--text2);font-size:0.9rem">Delivery</span><span style="color:#22c55e">FREE</span></div>
+    <div class="cart-total-row">
+      <span class="cart-total-label">Total</span>
+      <span class="cart-total-val" id="cartTotal">₹0</span>
+    </div>
+    <button class="btn-checkout" onclick="checkout()">🎉 Place Order</button>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-overlay" id="checkoutModal">
+  <div class="modal-box">
+    <div class="modal-icon">🎉</div>
+    <div class="modal-title">Order Placed!</div>
+    <p class="modal-msg">Your order has been received successfully. Our baristas are brewing your coffee right now. Ready in approx. <strong>10–15 minutes</strong>!</p>
+    <button class="modal-close-btn" onclick="closeModal()">☕ Great, Thanks!</button>
+  </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+// ===== DATA =====
+const defaultProducts = [
+  { id:1, emoji:'☕', name:'Classic Latte', category:'coffee', price:220, desc:'Smooth espresso with steamed milk', rating:4.8 },
+  { id:2, emoji:'🍵', name:'Hazelnut Coffee', category:'coffee', price:249, desc:'Rich hazelnut with dark roast', rating:4.7, badge:'Popular' },
+  { id:3, emoji:'🧊', name:'Cold Brew', category:'cold', price:279, desc:'Slow-steeped 18-hour cold brew', rating:4.9, badge:'Best Seller' },
+  { id:4, emoji:'🥤', name:'Iced Caramel Latte', category:'cold', price:299, desc:'Sweet caramel over cold espresso', rating:4.6 },
+  { id:5, emoji:'🫧', name:'Classic Cappuccino', category:'cappuccino', price:199, desc:'Velvety foam, double espresso', rating:4.8 },
+  { id:6, emoji:'☁️', name:'Dry Cappuccino', category:'cappuccino', price:209, desc:'Extra foam, minimal milk', rating:4.5 },
+  { id:7, emoji:'⚡', name:'Double Espresso', category:'espresso', price:169, desc:'Bold, concentrated, pure', rating:4.9, badge:'Strong' },
+  { id:8, emoji:'🔥', name:'Americano', category:'espresso', price:179, desc:'Espresso with hot water', rating:4.7 },
+  { id:9, emoji:'🍰', name:'Tiramisu', category:'dessert', price:329, desc:'Classic Italian coffee dessert', rating:4.9, badge:'Must Try' },
+  { id:10, emoji:'🧁', name:'Espresso Brownie', category:'dessert', price:189, desc:'Fudgy brownie with espresso glaze', rating:4.8 },
+  { id:11, emoji:'🥐', name:'Butter Croissant', category:'snack', price:149, desc:'Flaky, golden, freshly baked', rating:4.7 },
+  { id:12, emoji:'🫓', name:'Avocado Toast', category:'snack', price:299, desc:'Sourdough with smashed avocado', rating:4.6 }
+];
+
+let products = JSON.parse(localStorage.getItem('brewnest_products') || 'null') || defaultProducts;
+let cart = JSON.parse(localStorage.getItem('brewnest_cart') || '[]');
+let currentFilter = 'all';
+
+// ===== THEME =====
+const savedTheme = localStorage.getItem('brewnest_theme') || 'light';
+document.documentElement.setAttribute('data-theme', savedTheme);
+document.getElementById('themeBtn').textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute('data-theme');
+  const next = cur === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  localStorage.setItem('brewnest_theme', next);
+  document.getElementById('themeBtn').textContent = next === 'dark' ? '☀️' : '🌙';
+}
+
+// ===== MENU RENDER =====
+function renderMenu() {
+  const grid = document.getElementById('menuGrid');
+  const filtered = currentFilter === 'all' ? products : products.filter(p => p.category === currentFilter);
+  if (!filtered.length) {
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:60px;color:var(--text3)"><div style="font-size:3rem;margin-bottom:12px">🔍</div><p style="font-size:1.1rem">No items in this category yet.</p></div>`;
+    return;
+  }
+  grid.innerHTML = filtered.map(p => {
+    const inCart = cart.find(c => c.id === p.id);
+    return `
+    <div class="menu-card" data-id="${p.id}">
+      <div class="menu-card-img">
+        ${p.badge ? `<div class="menu-card-badge">${p.badge}</div>` : ''}
+        ${p.emoji}
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">${p.name}</div>
+        <div class="menu-card-desc">${p.desc}</div>
+        <div class="menu-card-row">
+          <div class="menu-card-price">₹${p.price} <span>/cup</span></div>
+          <div class="menu-card-rating">★ ${p.rating || '4.8'}</div>
+        </div>
+        <button class="btn-add ${inCart ? 'added' : ''}" onclick="addToCart(${p.id})">
+          ${inCart ? '✓ Added' : '+ Add to Cart'}
+        </button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function filterMenu(cat, btn) {
+  currentFilter = cat;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderMenu();
+}
+
+// ===== CART =====
+function addToCart(id) {
+  const p = products.find(p => p.id === id);
+  const ex = cart.find(c => c.id === id);
+  if (ex) { ex.qty++; }
+  else { cart.push({ ...p, qty: 1 }); }
+  saveCart(); updateCartUI(); renderMenu();
+  showToast(`☕ ${p.name} added to cart!`);
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(c => c.id !== id);
+  saveCart(); updateCartUI(); renderMenu();
+}
+
+function changeQty(id, delta) {
+  const item = cart.find(c => c.id === id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) removeFromCart(id);
+  else { saveCart(); updateCartUI(); }
+}
+
+function saveCart() { localStorage.setItem('brewnest_cart', JSON.stringify(cart)); }
+
+function updateCartUI() {
+  const count = cart.reduce((a, c) => a + c.qty, 0);
+  const total = cart.reduce((a, c) => a + c.price * c.qty, 0);
+  const cc = document.getElementById('cartCount');
+  cc.textContent = count;
+  cc.classList.toggle('show', count > 0);
+  document.getElementById('cartTotal').textContent = `₹${total}`;
+  document.getElementById('cartSubtotal').textContent = `₹${total}`;
+  document.getElementById('cartFooter').style.display = cart.length ? '' : 'none';
+  const ci = document.getElementById('cartItems');
+  if (!cart.length) {
+    ci.innerHTML = `<div class="cart-empty"><div class="cart-empty-icon">🛒</div><p style="font-weight:600">Your cart is empty</p><p style="font-size:0.88rem">Add some delicious items!</p></div>`;
+  } else {
+    ci.innerHTML = cart.map(item => `
+      <div class="cart-item">
+        <div class="cart-item-icon">${item.emoji}</div>
+        <div class="cart-item-info">
+          <div class="cart-item-name">${item.name}</div>
+          <div class="cart-item-price">₹${item.price}</div>
+          <div class="cart-item-qty">
+            <button class="qty-btn" onclick="changeQty(${item.id},-1)">−</button>
+            <span class="qty-num">${item.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${item.id},1)">+</button>
+          </div>
+        </div>
+        <button class="cart-remove" onclick="removeFromCart(${item.id})">🗑</button>
+      </div>`).join('');
+  }
+}
+
+function toggleCart() {
+  document.getElementById('cartSidebar').classList.toggle('open');
+  document.getElementById('cartOverlay').classList.toggle('open');
+}
+
+function checkout() {
+  toggleCart();
+  document.getElementById('checkoutModal').classList.add('open');
+  cart = []; saveCart(); updateCartUI(); renderMenu();
+}
+function closeModal() { document.getElementById('checkoutModal').classList.remove('open'); }
+
+// ===== MOBILE MENU =====
+function toggleMobileMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+function closeMobileMenu() { document.getElementById('mobileMenu').classList.remove('open'); }
+
+// ===== NAV ACTIVE =====
+function setActive(el) {
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// ===== TOAST =====
+function showToast(msg) {
+  const tc = document.getElementById('toastContainer');
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.innerHTML = `<span>${msg}</span>`;
+  tc.appendChild(t);
+  setTimeout(() => t.remove(), 3000);
+}
+
+// ===== ADMIN =====
+function renderAdminTable() {
+  const tbody = document.getElementById('adminTableBody');
+  tbody.innerHTML = products.map(p => `
+    <tr>
+      <td class="admin-table-emoji">${p.emoji}</td>
+      <td style="font-weight:600">${p.name}</td>
+      <td style="text-transform:capitalize;color:var(--text3)">${p.category}</td>
+      <td style="font-weight:700;color:var(--red)">₹${p.price}</td>
+      <td>
+        <button class="tbl-edit" onclick="editProduct(${p.id})">✏️ Edit</button>
+        <button class="tbl-del" onclick="deleteProduct(${p.id})">🗑 Del</button>
+      </td>
+    </tr>`).join('');
+}
+
+function saveProduct() {
+  const id = document.getElementById('editId').value;
+  const name = document.getElementById('adminName').value.trim();
+  const emoji = document.getElementById('adminEmoji').value.trim() || '☕';
+  const category = document.getElementById('adminCat').value;
+  const price = parseInt(document.getElementById('adminPrice').value);
+  const desc = document.getElementById('adminDesc').value.trim();
+  if (!name || !price) { showToast('⚠️ Please fill Name and Price!'); return; }
+  if (id) {
+    const idx = products.findIndex(p => p.id == id);
+    products[idx] = { ...products[idx], name, emoji, category, price, desc };
+    showToast('✅ Product updated!');
+  } else {
+    const newId = Math.max(0, ...products.map(p => p.id)) + 1;
+    products.push({ id: newId, name, emoji, category, price, desc, rating: 4.8 });
+    showToast('✅ Product added!');
+  }
+  localStorage.setItem('brewnest_products', JSON.stringify(products));
+  clearAdminForm(); renderAdminTable(); renderMenu();
+}
+
+function editProduct(id) {
+  const p = products.find(p => p.id === id);
+  document.getElementById('editId').value = p.id;
+  document.getElementById('adminEmoji').value = p.emoji;
+  document.getElementById('adminName').value = p.name;
+  document.getElementById('adminCat').value = p.category;
+  document.getElementById('adminPrice').value = p.price;
+  document.getElementById('adminDesc').value = p.desc;
+  document.getElementById('admin').scrollIntoView({ behavior: 'smooth' });
+}
+
+function deleteProduct(id) {
+  if (!confirm('Delete this product?')) return;
+  products = products.filter(p => p.id !== id);
+  cart = cart.filter(c => c.id !== id);
+  localStorage.setItem('brewnest_products', JSON.stringify(products));
+  saveCart(); renderAdminTable(); renderMenu(); updateCartUI();
+  showToast('🗑️ Product deleted!');
+}
+
+function clearAdminForm() {
+  ['editId','adminEmoji','adminName','adminPrice','adminDesc'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('adminCat').value = 'coffee';
+}
+
+// ===== NEWSLETTER =====
+function subscribeNewsletter() {
+  const email = document.getElementById('nlEmail').value.trim();
+  if (!email || !email.includes('@')) { showToast('⚠️ Please enter a valid email!'); return; }
+  showToast('🎉 Thanks for subscribing!');
+  document.getElementById('nlEmail').value = '';
+}
+
+// ===== SCROLL ANIMATIONS =====
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// ===== NAVBAR SCROLL =====
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  nav.style.boxShadow = window.scrollY > 20 ? '0 4px 32px rgba(0,0,0,0.1)' : '';
+});
+
+// ===== INIT =====
+renderMenu();
+updateCartUI();
+renderAdminTable();
+</script>
+</body>
+</html>
